@@ -1,0 +1,173 @@
+
+---
+title: "The Importance of Summary Statistics"
+shorttitle: "Summary Statistics"
+
+author:
+  - name: "Nayan Mavjibhai Virda"
+    corresponding: true
+    email: "nayanvirda0@gmail.com"
+    affiliations:
+      - name: "Fresenius University of Applied Science"
+
+bibliography: references.bib
+
+format:
+  apaquarto-pdf: default
+  apaquarto-html:
+    embed-resources: true
+---
+
+
+
+------------------------------------------------------------------------
+
+ The Importance of Summary Statistics 
+ Nayan Mavjibhai Virda, Matr. Nr. 401243312 
+ Fresenius University of Applied Science 
+ Data Analysis for Decision-Making 
+ Prof. Dr. Stephan Huber 
+ 2026-12-02 
+
+Author Note 
+Correspondence concerning this handout should be addressed to Nayan Mavjibhai Virda, Matr. Nr. 401243312, Fresenius University of Applied Science. Email: nayanvirda0\@gmail.com
+
+Abstract This handout explains how summary statistics can be used to describe business data. It introduces measures of centre, including the mean, median, and mode, and measures of spread, including the range, variance, and standard deviation. A six-month sales example from ABC Fashion Company is used to explain the calculations. The handout also includes R code and an exercise for the following class.
+
+Impact Statement Summary statistics help readers understand a dataset without examining every observation separately. In a business setting, they can give a quick picture of typical sales and how much sales change over time. Knowing what these numbers show, and what they do not show, can support better decisions. Keywords: summary statistics, descriptive statistics, R, business data
+
+
+- Table of Contents Introduction .................................................. 4 
+- Measures of Centre .................................................................... 4 
+- Mean ....................................................... 4 
+- Median ........................................................ 5 
+- Mode .......................................................... 5 
+- Measures of Spread .................................................................... 5 
+- Range ...........................................................5 
+- Variance and Standard Deviation .................................... 5 
+- Calculating Summary Statistics in R ................................................. 6 
+- Interpreting the Results ....................................................................... 6 
+- Practical Exercise ............................. 7 
+- References.................................................... 8 
+- Affidavit........................................................................ 8
+
+## Introduction
+
+Summary statistics are numbers that describe the main features of a dataset [@illowsky2013]. They make it easier to understand information without looking at every value separately. In business, summary statistics can be used to describe sales, costs, customer purchases, and many other types of information. This handout uses monthly sales from ABC Fashion Company. The same example is used in the presentation. Month Sales (\$) January 42,000 February 46,500 March 43,800 April 51,000 May 49,500 June 53,200
+
+
+Sales are lowest in January and highest in June. However, sales do not increase in every month because March is lower than February. The statistics below describe the values, but the original monthly order is also important. 
+
+## Measures of Centre
+
+Measures of center describe the middle or typical value in a dataset. The three common measures are the mean, median, and mode.
+
+
+### Mean
+
+The mean is calculated by adding all observations and dividing the total by the number of observations. For ABC Fashion, the mean monthly sales are \$47,666.67. This gives one figure for the average sales across the six months.
+
+
+### Median
+
+The median is the middle value after the observations have been arranged from smallest to largest. If there is an even number of observations, the two middle values are added and divided by two. The median sales for ABC Fashion are \$48,000.
+
+
+### Mode
+
+The mode is the value that occurs most often. In the ABC Fashion example, all six sales values are different, so there is no mode. The mode can be more useful for categories, such as the clothing size that customers buy most often. The mean uses every value, but it can be affected by very high or very low observations. The median is less affected by extreme values. The mode shows the most frequent value or category. The choice depends on the type and distribution of the data. 
+
+
+## Measures of Spread 
+
+Measures of spread show how much the observations differ from one another. It is useful to report spread as well as a measure of centre because two datasets can have the same mean but very different variation.
+
+
+### Range 
+
+The minimum is the smallest value and the maximum is the largest value. ABC Fashion's minimum sales are \$42,000 and its maximum sales are \$53,200. The range is the maximum minus the minimum: \$53,200 − \$42,000 = \$11,200.
+
+
+### Variance and Standard Deviation
+
+Variance measures how far the observations are spread around the mean, using squared deviations. The sample variance for these six sales values is 18,702,666.67 dollars squared. Because the unit is squared, variance is not always easy to interpret. The standard deviation is the square root of the variance. The sample standard deviation is approximately \$4,324.66. It is expressed in dollars, the same unit as the original sales data. A larger standard deviation means that the values are more spread out.
+
+
+### Calculating Summary Statistics in R
+
+R has built-in functions for calculating summary statistics. The code below uses the sales values from the ABC Fashion example. \# Monthly sales for ABC Fashion sales \<- c(42000, 46500, 43800, 51000, 49500, 53200) mean(sales) median(sales) min(sales) max(sales) max(sales) - min(sales) var(sales) sd(sales) The functions return the mean, median, minimum, maximum, range, sample variance, and sample standard deviation. In R, var() and sd() use the sample formulas, with n - 1 in the denominator. 
+
+
+## Interpreting the Results 
+
+The mean sales are about \$47,667 and the median is \$48,000. These values are close, so they give a similar picture of the centre of the six observations. The range is \$11,200 and the standard deviation is about \$4,325, which shows that sales vary from month to month. A manager could use these results as a first overview when planning sales targets or stock. However, the data cover only six months. They are not enough to make a reliable forecast. A manager should also examine more months and consider prices, costs, profit, promotions, and seasonal changes. Summary statistics describe the available data. They do not explain why sales changed or prove that sales will continue to increase. It is important to avoid conclusions that go beyond the information in the dataset.
+
+
+## Practical Exercise 
+
+- Make a same datatable in excel
+
+Months        Sales(\$) 
+
+January        42,000 
+
+February       46,500 
+
+March          43,800 
+
+April          51,000 
+
+May            49,500 
+
+June           53,200
+
+- Using this formula…. 
+
+Mean : =AVERAGE(B2:B7) 
+
+Median : =MEDIAN(B2:B7)
+
+Mode : =MODE.SNGL(B2:B7) 
+
+Minimum : =MIN(B2:B7) 
+
+Maximum : =MAX(B2:B7) 
+
+Range : =MAX(B2:B7)-MIN(B2:B7) 
+
+Variance : =VAR.S(B2:B7)
+
+standard deviation : =STDEV.S(B2:B7)
+
+## References
+
+Illowsky, B., & Dean, S. (2013). Introductory statistics. OpenStax,
+Rice University. 
+https://openstax.org/details/books/introductory-statistics 
+
+R Core Team. (2026). R: A language and environment for statistical computing. R Foundation for Statistical Computing.
+https://www.R-project.org/
+
+## Affidavit
+
+I hereby affirm that this submitted paper was authored unaided and solely by me. Additionally, no other sources than those in the reference list were used. Parts of this paper, including tables and figures, that have been taken either verbatim or analogously from other works have in each case been properly cited with regard to their origin and authorship. This paper either in parts or in its entirety, be it in the same or similar form, has not been submitted to any other examination board and has not been published. I acknowledge that the university may use plagiarism detection software to check my thesis. I agree to cooperate with any investigation of suspected plagiarism and to provide any additional information or evidence requested by the university. Checklist: My handout contains 3-5 pages of text (The front page, the affidavit, and the reference list do not count). My submission contains the Quarto file of the handout. My submission contains the Quarto file of the presentation. My submission contains the HTML file of the handout. My submission contains the HTML file of the presentation. My submission contains the PDF file of the handout. My submission contains the PDF file of the presentation. The title page of my presentation and handout contain personal details (name, email, matriculation number). My handout contains a bibliography, created using BibTeX with an APA citation style. Either the handout or the presentation contains R code that verifies my expertise in coding. The Affidavit is filled out correctly. The PDF and HTML files of the presentation and the handout are published on GitHub Pages. I submitted a pull request to the repository https://github.com/hubchev/make_a_pull_r equest, where I added my GitHub username and the repository related to this submission to the file https://github.com/hubchev/make_a_pull_request/dadm_ws26.md. Nayan Mavjibhai Virda Date: 02.12.2026 
+
+Checklist:
+
+- [X] My handout contains 3-5 pages of text (The front page, the affidavit, and the reference list do not count).
+- [X] My submission contains the Quarto file of the handout.
+- [X] My submission contains the Quarto file of the presentation.
+- [X] My submission contains the HTML file of the handout.
+- [X] My submission contains the HTML file of the  presentation.
+- [X] My submission contains the PDF file of the  handout.
+- [X] My submission contains the PDF file of the  presentation.
+- [X] The title page of my presentation and handout contain personal details (name, email, matriculation number). 
+- [X] My handout contains a bibliography, created using BibTeX with an APA citation style.
+- [X] Either the handout or the presentation contains R code that verifies my expertise in coding.
+- [X] The Affidavit is  filled out correctly. 
+- [X] The PDF and HTML files of the presentation and the handout are published on GitHub Pages.
+- [X] I submitted a pull request to the repository [https://github.com/hubchev/make_a_pull_request](https://github.com/hubchev/make_a_pull_request), where I added my GitHub username and the repository related to this submission to the file [https://github.com/hubchev/make_a_pull_request/dadm_ws26.md](https://github.com/hubchev/make_a_pull_request/dadm_ws26.md).
+
+\[Nayan Mavjibhai Virda,\] \[02.12.2026,\] \[ Hochschule Fresenius cologne\]
+---
+
