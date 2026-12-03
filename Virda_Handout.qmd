@@ -1,0 +1,398 @@
+---
+title: "The Importance of Summary Statistics"
+shorttitle: "Summary Statistics"
+
+documentmode: stu
+
+author:
+  - name: "Nayan Mavjibhai Virda"
+    corresponding: true
+    email: "nayanvirda0@gmail.com"
+    affiliations:
+      - name: "Hochschule Fresenius"
+
+course: "Data Analysis for Decision-Making"
+professor: "Prof. Dr. Stephan Huber"
+duedate: "02.12.2026"
+note: "Matriculation Number: 401243312"
+
+bibliography: references.bib
+
+nocite: |
+  @illowsky2013, @rcore2026
+
+classoption:
+  - donotrepeattitle
+
+format:
+  apaquarto-pdf:
+    papersize: a4
+    fontsize: 12pt
+    mainfont: "TeX Gyre Termes"
+    keep-tex: true
+    include-in-header:
+      text: |
+        \usepackage{graphicx}
+        \usepackage{setspace}
+        \usepackage{etoolbox}
+
+        \AtBeginDocument{
+
+          % Paragraph formatting
+          \setlength{\parindent}{0pt}
+          \setlength{\RaggedRightParindent}{0pt}
+          \setlength{\parskip}{3pt}
+
+          % Main heading spacing
+          \titlespacing*{\section}{0pt}{12pt}{2pt}
+          \titlespacing*{\subsection}{0pt}{8pt}{0pt}
+          \titlespacing*{\subsubsection}{0pt}{8pt}{0pt}
+
+          % Cover page title
+          \let\originalapatitle\apatitle
+
+          \renewcommand{\apatitle}[1]{%
+            \ifnum\value{page}=1
+              \begingroup
+              \centering
+              \setstretch{1}
+              \setlength{\parskip}{0pt}
+              \fontsize{18}{22}\selectfont
+              \bfseries
+              \resizebox{\linewidth}{!}{\ignorespaces#1\unskip}
+              \par
+              \endgroup
+              \vspace{4pt}
+            \else
+              \originalapatitle{#1}
+            \fi
+          }
+
+          % Compact cover page details
+          \renewenvironment{apaauthor}
+            {\par
+             \centering
+             \setstretch{1}
+             \setlength{\parskip}{2pt}
+             \normalsize
+             \let\break\relax}
+            {\par}
+
+          % Key-point formatting
+          \newenvironment{keypoint}
+            {\par
+             \vspace{4pt}
+             \setlength{\parskip}{0pt}}
+            {\par
+             \vspace{0pt}}
+        }
+
+  
+  apaquarto-html:
+    embed-resources: true
+    code-copy: true
+    include-in-header:
+      text: |
+        <style>
+
+        body {
+          font-family: "Times New Roman", serif;
+          font-size: 12pt;
+          line-height: 1.5;
+          color: black;
+        }
+
+        #title-block-header {
+          text-align: center;
+          line-height: 1.2;
+          margin-bottom: 20px;
+        }
+
+        #title-block-header .title {
+          font-size: 24px;
+          font-weight: bold;
+          margin-bottom: 12px;
+        }
+
+        #title-block-header p {
+          margin-top: 2px !important;
+          margin-bottom: 2px !important;
+          text-indent: 0 !important;
+          text-align: center !important;
+        }
+
+        p, main p, section p {
+          text-indent: 0 !important;
+          margin-top: 0 !important;
+          margin-bottom: 3pt !important;
+          line-height: 1.5 !important;
+        }
+
+        h1 {
+          font-size: 14pt;
+          font-weight: bold !important;
+          text-align: center !important;
+          margin-top: 12pt !important;
+          margin-bottom: 4pt !important;
+        }
+
+        h2, h3 {
+          font-size: 12pt;
+          font-weight: bold;
+          text-align: left;
+          margin-top: 8pt;
+          margin-bottom: 2pt;
+        }
+
+        p strong {
+          text-indent: 0 !important;
+        }
+
+        .keypoint {
+          font-weight: bold;
+          text-indent: 0 !important;
+          margin-top: 8px;
+          margin-bottom: 0;
+        }
+
+        .keypoint p {
+          margin-bottom: 0 !important;
+          text-indent: 0 !important;
+        }
+
+        table {
+          font-size: 12pt;
+          margin-top: 8px;
+          margin-bottom: 12px;
+          border-collapse: collapse;
+          width: 100%;
+        }
+
+        table th, table td {
+          border: 1px solid black;
+          padding: 8px;
+          text-align: center;
+        }
+
+        </style>
+
+editor: source
+---
+
+::: {.content-visible when-format="pdf"}
+
+```{=latex}
+{\centering\textbf{Abstract}\par}
+```
+
+:::
+
+::: {.content-visible when-format="html"}
+
+::: {style="text-align: center;"}
+**Abstract**
+:::
+
+:::
+
+This handout explains how summary statistics can be used to describe and understand business data. It introduces measures of centre, including mean, median and mode, and measures of spread, including range, variance and standard deviation. Monthly sales data from ABC Fashion Company are used as a practical example. The handout also includes interpretation of the results and business applications.
+
+::: {.content-visible when-format="pdf"}
+
+```{=latex}
+\par\noindent\textbf{Keywords:} Summary statistics, descriptive statistics, business data, RStudio, decision-making
+\par
+```
+
+:::
+
+::: {.content-visible when-format="html"}
+
+::: {.keywords}
+**Keywords:** Summary statistics, descriptive statistics, business data, RStudio, decision-making
+:::
+
+:::
+
+::: {.content-visible when-format="pdf"}
+
+```{=latex}
+{\centering\textbf{Introduction}\par}
+```
+
+:::
+
+::: {.content-visible when-format="html"}
+
+::: {style="text-align: center;"}
+**Introduction**
+:::
+
+:::
+
+Summary statistics are numerical values that describe the main features of a dataset. They help readers understand information without examining every observation individually [@illowsky2013].
+
+Summary statistics are useful in business, marketing, finance, sales, education and many other fields. In business, managers can use them to understand sales performance, customer behaviour and financial information.
+
+Measures of centre describe the typical value of a dataset, while measures of spread describe how much the observations differ from one another. Both types of statistics are important for understanding business data.
+
+# Example: ABC Fashion Company
+
+ABC Fashion Company wants to understand its monthly sales performance. The following six-month sales data are used throughout this handout.
+
+| Month | January | February | March | April | May | June |
+|:------|--------:|---------:|------:|------:|----:|-----:|
+| Sales (\$) | 42,000 | 46,500 | 43,800 | 51,000 | 49,500 | 53,200 |
+
+: Monthly sales of ABC Fashion Company {#tbl-sales}
+
+
+The lowest sales occurred in January, while the highest sales occurred in June. Although sales generally increased over the six months, they did not increase every month. Summary statistics help the company understand its overall performance and monthly variation.
+
+# Measures of Centre
+
+Measures of centre describe the middle or typical value in a dataset. The three common measures are mean, median and mode.
+
+**- Mean**  
+The mean is the average value of all observations. It is calculated by adding all the values and dividing the total by the number of observations.
+
+The mean monthly sales of ABC Fashion Company are **\$47,666.67**.
+
+The mean gives managers an overview of average monthly performance and can help them establish sales targets. However, extremely high or low values can affect the mean.
+
+**- Median**  
+The median is the middle value when all observations are arranged in ascending order. When there is an even number of observations, the median is the average of the two middle values.
+
+The median monthly sales of ABC Fashion Company are **\$48,000**.
+
+The median is less affected by extreme values than the mean. It can therefore be useful when a company experiences unusually high or low sales during a particular month.
+
+**- Mode**  
+The mode is the value that appears most frequently in a dataset.
+
+In the ABC Fashion Company example, all six sales values are different. Therefore, there is **no mode**.
+
+In a fashion company, the mode can be useful for identifying the most frequently purchased clothing size, colour or product category.
+
+# Measures of Spread
+
+Measures of spread describe how much the observations differ from one another. Two companies may have the same average sales but different levels of variation. Therefore, measures of centre and spread should be considered together.
+
+**- Minimum and Maximum**  
+The minimum represents the lowest value, while the maximum represents the highest value in a dataset.
+
+ABC Fashion Company's minimum sales are **\$42,000** in January, and its maximum sales are **\$53,200** in June.
+
+These values help managers identify the lowest-performing and highest-performing months.
+
+**- Range**  
+The range is the difference between the highest and lowest values in a dataset.
+
+The sales range of ABC Fashion Company is **\$11,200**.
+
+The range provides a simple overview of sales variation. However, it only considers the highest and lowest values and does not describe the remaining observations.
+
+**- Variance**  
+Variance measures how spread out observations are around the mean. The sample variance of ABC Fashion Company's sales is **18,702,666.67 dollars squared**.
+
+Variance is expressed in squared units, which makes it more difficult to interpret directly.
+
+**- Standard Deviation**  
+Standard deviation is the square root of the variance. The sample standard deviation of ABC Fashion Company's sales is approximately **\$4,324.66**.
+
+Standard deviation is expressed in the same unit as the original data. A higher standard deviation indicates greater variation, while a lower standard deviation indicates that the observations are closer to the mean.
+
+# Interpreting the Results
+
+The mean monthly sales are approximately **\$47,667**, while the median is **\$48,000**. These values are close to each other and provide a similar picture of typical monthly sales.
+
+The range of **\$11,200** and the standard deviation of approximately **\$4,325** show that sales vary from month to month.
+
+**- Business Applications**  
+Summary statistics can help managers plan sales targets, manage inventory and evaluate business performance. For example, average monthly sales can provide a starting point for sales planning, while standard deviation can help managers understand the consistency of monthly performance.
+
+The minimum and maximum values can also help managers identify months that require further investigation.
+
+**- Limitations**  
+Summary statistics describe the available data, but they do not explain why sales increase or decrease.
+
+The ABC Fashion Company example contains only six months of sales data. Therefore, these results are not sufficient to make reliable long-term forecasts.
+
+Managers should also consider costs, profits, customer demand, promotions and seasonal changes before making important business decisions.
+
+# Conclusion
+
+Summary statistics are useful tools for understanding and interpreting business data. Measures of centre describe typical values, while measures of spread describe variation.
+
+The ABC Fashion Company example demonstrates how summary statistics can support sales analysis and business decision-making using RStudio and Microsoft Excel.
+
+However, managers should consider summary statistics together with other relevant business information before making decisions.
+
+
+# References
+
+::: {#refs}
+:::
+
+
+
+
+
+{{< pagebreak >}}
+
+::: {.content-visible when-format="pdf"}
+
+```{=latex}
+\begin{center}
+\textbf{Affidavit}
+\end{center}
+```
+
+:::
+
+:::: {.content-visible when-format="html"}
+
+::: {style="text-align: center;"}
+**Affidavit**
+:::
+
+::::
+
+I hereby affirm that this submitted paper was authored unaided and solely by me. Additionally, no other sources than those in the reference list were used. Parts of this paper, including tables and figures, that have been taken either verbatim or analogously from other works have in each case been properly cited with regard to their origin and authorship. This paper either in parts or in its entirety, be it in the same or similar form, has not been submitted to any other examination board and has not been published. I acknowledge that the university may use plagiarism detection software to check my thesis. I agree to cooperate with any investigation of suspected plagiarism and to provide any additional information or evidence requested by the university.
+
+**Checklist:**
+
+- [x] My handout contains 3-5 pages of text (The front page, the affidavit, and the reference list do not count).
+
+- [x] My submission contains the Quarto file of the handout.
+
+- [x] My submission contains the Quarto file of the presentation.
+
+- [x] My submission contains the HTML file of the handout.
+
+- [x] My submission contains the HTML file of the presentation.
+
+- [x] My submission contains the PDF file of the handout.
+
+- [x] My submission contains the PDF file of the presentation.
+
+- [x] The title page of my presentation and handout contain personal details (name, email, matriculation number).
+
+- [x] My handout contains a bibliography, created using BibTeX with an APA citation style.
+
+- [x] Either the handout or the presentation contains R code that verifies my expertise in coding.
+
+- [x] The Affidavit is filled out correctly.
+
+- [x] The PDF and HTML files of the presentation and the handout are published on GitHub Pages.
+
+- [x] I submitted a pull request to the repository <https://github.com/hubchev/make_a_pull_request>, where I added my GitHub username and the repository related to this submission to the file <https://github.com/hubchev/make_a_pull_request/dadm_ws26.md>.
+
+**Name:** Nayan Mavjibhai Virda
+
+**Date:** 02.12.2026
+
+**Place:** Hochschule Fresenius, Cologne
+
+
+
